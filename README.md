@@ -2,7 +2,7 @@
 
 **PhishLab** es un analizador forense de correos electrónicos (`.eml`) que corre **100% en tu navegador**. Sube un correo sospechoso y obtén una puntuación de riesgo heurística, hallazgos explicados, análisis de URLs y hashes SHA-256 de los adjuntos — sin enviar nada a ningún servidor.
 
-[![Demo en vivo](https://img.shields.io/badge/demo-GitHub%20Pages-3b82f6?logo=githubpages&logoColor=white)](https://TU_USUARIO.github.io/phishlab/)
+[![Demo en vivo](https://img.shields.io/badge/demo-GitHub%20Pages-3b82f6?logo=githubpages&logoColor=white)](https://h1.nu/1Dm94)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Single file](https://img.shields.io/badge/build-single%20HTML-blue)
 
