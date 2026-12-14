@@ -24,7 +24,7 @@
 
 Abre directamente:
 
-👉 **https://TU_USUARIO.github.io/phishlab/**
+👉 **https://talleresycapacitaciones2025-ship-it.github.io/phish-analyzer/**
 
 Sube un archivo `.eml` y presiona **Analizar**. El resultado aparece al instante.
 
