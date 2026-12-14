@@ -24,7 +24,7 @@
 
 Abre directamente:
 
-👉 **https://talleresycapacitaciones2025-ship-it.github.io/phish-analyzer/**
+👉 **https://h1.nu/1Dm94**
 
 Sube un archivo `.eml` y presiona **Analizar**. El resultado aparece al instante.
 
