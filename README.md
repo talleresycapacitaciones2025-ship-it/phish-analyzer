@@ -18,6 +18,30 @@
 - **📊 Puntuación explicada**: score de 0 a 100 con nivel de riesgo (`BAJO`, `MEDIO`, `ALTO`, `CRÍTICO`) y el detalle de cada hallazgo.
 - **🖥️ Sin dependencias**: un solo archivo `index.html`. Sin frameworks, sin build, sin npm.
 
+## ¿Qué detecta?
+PhishLab aplica reglas heurísticas sobre el .eml y suma puntos según la severidad de cada señal:
+
+## Categoría	Señales detectadas	Peso
+Autenticación	SPF, DKIM o DMARC con fail / softfail	+20 c/u
+Coherencia	Dominio From ≠ Return-Path	+15
+Coherencia	Reply-To apunta a otro dominio	+10
+URLs	Acortador conocido (bit.ly, tinyurl, etc.)	+20
+URLs	IP directa en lugar de dominio	+25
+URLs	TLD sospechoso (.tk, .xyz, .zip, etc.)	+15
+URLs	Dominio punycode (xn--)	+20
+URLs	Exceso de subdominios	+10
+URLs	Palabras clave sensibles (login, verify, secure…)	+5
+Adjuntos	Extensión peligrosa (.exe, .scr, .js, .docm…)	+30
+Suplantación	Dominio imita marca conocida (paypal, banc, cne…)	+10
+Volumen	Más de 8 URLs en el cuerpo	+10
+La puntuación se cap a 100 y se clasifica así:
+
+## Score	Nivel	Significado
+0–24	🟢 BAJO	Sin señales relevantes
+25–49	🟡 MEDIO	Revisar con atención
+50–74	🟠 ALTO	Probable phishing
+75–100	🔴 CRÍTICO	Phishing muy probable
+
 ## 🚀 Uso
 
 ### En línea (recomendado)
@@ -35,6 +59,8 @@ Si prefieres correrlo sin conexión:
 ```bash
 git clone https://github.com/TU_USUARIO/phishlab.git
 cd phishlab
+
+
 
 # Opción A: abrir con Firefox
 firefox index.html
