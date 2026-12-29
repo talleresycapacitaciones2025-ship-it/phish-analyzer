@@ -4,7 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PhishLab · Diana Maldonado Ciberseguridad</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='12' width='48' height='32' rx='5' fill='none' stroke='%230b6d9c' stroke-width='4'/%3E%3Crect x='26' y='24' width='12' height='14' rx='2' fill='%237a1fa2'/%3E%3Cpath d='M29 24v-3a3 3 0 016 0v3' fill='none' stroke='%237a1fa2' stroke-width='3'/%3E%3Cpath d='M22 20a10 10 0 0120 0' fill='none' stroke='%230b6d9c' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='26' y='46' width='12' height='4' fill='%230b6d9c'/%3E%3C/svg%3E">
+
+<!-- Icono de app incrustado -->
+<link rel="icon" type="image/svg+xml"
+  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230b0f14'/%3E%3Crect x='88' y='120' width='336' height='216' rx='32' fill='none' stroke='%230b6d9c' stroke-width='20'/%3E%3Crect x='196' y='336' width='72' height='28' rx='8' fill='%230b6d9c'/%3E%3Crect x='148' y='364' width='168' height='18' rx='9' fill='%230b6d9c'/%3E%3Cpath d='M176 208a80 80 0 01160 0' fill='none' stroke='%230b6d9c' stroke-width='16' stroke-linecap='round'/%3E%3Cpath d='M208 224a48 48 0 0196 0' fill='none' stroke='%230b6d9c' stroke-width='16' stroke-linecap='round'/%3E%3Crect x='196' y='236' width='120' height='88' rx='14' fill='%237a1fa2'/%3E%3Cpath d='M220 236v-24a36 36 0 0172 0v24' fill='none' stroke='%237a1fa2' stroke-width='16'/%3E%3Ccircle cx='256' cy='274' r='12' fill='%23fff'/%3E%3Crect x='250' y='274' width='12' height='26' rx='6' fill='%23fff'/%3E%3C/svg%3E">
+
+<link rel="apple-touch-icon" sizes="180x180"
+  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230b0f14'/%3E%3Crect x='88' y='120' width='336' height='216' rx='32' fill='none' stroke='%230b6d9c' stroke-width='20'/%3E%3Crect x='196' y='336' width='72' height='28' rx='8' fill='%230b6d9c'/%3E%3Crect x='148' y='364' width='168' height='18' rx='9' fill='%230b6d9c'/%3E%3Cpath d='M176 208a80 80 0 01160 0' fill='none' stroke='%230b6d9c' stroke-width='16' stroke-linecap='round'/%3E%3Cpath d='M208 224a48 48 0 0196 0' fill='none' stroke='%230b6d9c' stroke-width='16' stroke-linecap='round'/%3E%3Crect x='196' y='236' width='120' height='88' rx='14' fill='%237a1fa2'/%3E%3Cpath d='M220 236v-24a36 36 0 0172 0v24' fill='none' stroke='%237a1fa2' stroke-width='16'/%3E%3Ccircle cx='256' cy='274' r='12' fill='%23fff'/%3E%3Crect x='250' y='274' width='12' height='26' rx='6' fill='%23fff'/%3E%3C/svg%3E">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PhishLab">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0f14">
+
 <style>
   :root {
     --bg:#0b0f14; --panel:#111823; --panel2:#0d141d; --border:#1e2a3a;
@@ -26,7 +39,7 @@
     margin:0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     background: var(--bg); color: var(--txt); transition: background .2s, color .2s;
   }
-  .wrap { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+  .wrap { max-width: 1100px; margin: 30px auto; padding: 0 20px 90px; }
   h1, h2 { color: var(--txt); letter-spacing: 1px; font-weight: 600; }
   h2 { font-size: 16px; margin-top: 0; }
   .panel {
@@ -77,47 +90,15 @@
   .btn-demo { background: var(--brand-purple); }
   .btn-demo:hover { background:#5e1780; }
 
-  .drop {
-    border: 3px dashed var(--border);
+  .upload-box {
+    border: 2px solid var(--border);
     border-radius: 16px;
-    padding: 34px 24px 28px;
+    padding: 28px 24px;
     text-align: center;
     background: var(--panel);
-    transition: .15s;
-    position: relative;
   }
-  .drop.dragover {
-    border-color: var(--accent);
-    background: rgba(59,130,246,.10);
-    box-shadow: 0 0 0 4px rgba(59,130,246,.12);
-  }
-  .drop-icon {
-    font-size: 42px;
-    line-height: 1;
-    margin-bottom: 8px;
-    opacity: .9;
-  }
-  .drop-zone {
-    display: inline-block;
-    margin: 14px auto 6px;
-    padding: 10px 22px;
-    border: 2px solid var(--accent);
-    border-radius: 10px;
-    background: rgba(59,130,246,.08);
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-  }
-  .drop-sub {
-    font-size: 12px;
-    color: var(--dim);
-    margin-top: 6px;
-  }
-  .drop form { margin: 0; }
-  .drop input[type=file] { margin-top: 10px; color: var(--txt); }
-
+  .upload-icon { font-size: 38px; line-height: 1; margin-bottom: 8px; opacity: .9; }
+  .upload-box input[type=file] { margin-top: 12px; color: var(--txt); }
   .file-ready {
     display: none;
     margin: 14px auto 4px;
@@ -127,20 +108,13 @@
     border: 1px solid var(--low);
     border-radius: 10px;
     color: var(--low);
-    font-size: 13px;
-    font-weight: bold;
-    text-align: center;
-    word-break: break-all;
+    font-size: 13px; font-weight: bold; text-align: center; word-break: break-all;
   }
   .file-ready.show { display: block; }
-
   .processing-note {
     display: none;
     margin-top: 10px;
-    font-size: 12px;
-    color: var(--accent);
-    font-weight: bold;
-    letter-spacing: .5px;
+    font-size: 12px; color: var(--accent); font-weight: bold; letter-spacing: .5px;
   }
   .processing-note.show { display: block; }
 
@@ -178,8 +152,16 @@
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
   .small { font-size: 12px; color: var(--dim); }
-  .back { display:inline-block; margin-top: 20px; color: var(--dim); cursor: pointer; }
-  .back:hover { color: var(--txt); }
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 20px;
+    background: var(--panel2); color: var(--txt);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 16px; font-size: 13px; font-weight: bold; cursor: pointer;
+    font-family: inherit;
+  }
+  .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .back-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .err { background: rgba(239,68,68,.15); border:1px solid var(--crit); color: var(--crit);
          padding: 12px; border-radius: 8px; margin-top: 15px; font-size: 13px; }
   .ok { background: rgba(34,197,94,.15); border:1px solid var(--low); color: var(--low);
@@ -273,24 +255,11 @@
   }
 
   .step-list { list-style: none; margin: 0; padding: 0; }
-  .step-list li {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    margin: 8px 0;
-  }
+  .step-list li { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; }
   .step-num {
-    flex-shrink: 0;
-    width: 22px; height: 22px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: #fff;
-    font-size: 12px;
-    font-weight: bold;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 1px;
+    flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 12px; font-weight: bold;
+    display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;
   }
   .help-card.purple .step-num { background: var(--brand-purple); }
   .help-card.amber .step-num  { background: var(--med); color:#111; }
@@ -298,54 +267,57 @@
   .help-card.red .step-num    { background: var(--crit); }
 
   .sub-box {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-    margin-top: 8px;
-    font-size: 12px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 12px; margin-top: 8px; font-size: 12px;
   }
   .sub-box strong { color: var(--txt); }
   .sub-box .sub-steps { margin: 4px 0 0; padding-left: 18px; }
   .sub-box .sub-steps li { margin: 3px 0; }
 
-  .pill {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: .5px;
-    margin-right: 4px;
-  }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px;
+          font-size: 11px; font-weight: bold; letter-spacing: .5px; margin-right: 4px; }
   .pill.low  { background: rgba(34,197,94,.15);  color: var(--low);  border:1px solid var(--low); }
   .pill.med  { background: rgba(234,179,8,.15);  color: var(--med);  border:1px solid var(--med); }
   .pill.high { background: rgba(249,115,22,.15); color: var(--high); border:1px solid var(--high); }
   .pill.crit { background: rgba(239,68,68,.15);  color: var(--crit); border:1px solid var(--crit); }
 
   .help-foot {
-    margin-top: 16px;
-    padding: 12px 14px;
-    background: var(--panel2);
-    border: 1px dashed var(--border);
-    border-radius: 8px;
-    font-size: 12px;
-    color: var(--dim);
-    text-align: center;
+    margin-top: 16px; padding: 12px 14px; background: var(--panel2);
+    border: 1px dashed var(--border); border-radius: 8px;
+    font-size: 12px; color: var(--dim); text-align: center;
   }
 
-  @media (max-width: 780px) {
-    .help-grid { grid-template-columns: 1fr; }
+  /* Botón flotante fijo de volver */
+  .floating-back {
+    display: none;
+    position: fixed;
+    bottom: 18px;
+    left: 18px;
+    z-index: 1000;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,.35);
+    margin: 0;
   }
+  .floating-back.show { display: inline-flex; align-items: center; gap: 6px; }
+  .floating-back:hover { background: var(--accent-hover); }
+  .floating-back:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+  @media (max-width: 780px) { .help-grid { grid-template-columns: 1fr; } }
   @media (max-width: 600px) {
     .logo svg { width: 56px; height: 56px; }
     .title-block h1 { font-size: 22px; }
     .logo-text .name { font-size: 16px; }
     .theme-toggle { position:static; }
+    .floating-back { bottom: 14px; left: 14px; padding: 11px 16px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
-  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -353,7 +325,6 @@
 
   <header class="hero-header">
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">☀️ Claro</button>
-
     <div class="logo">
       <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Diana Maldonado ciberseguridad">
         <rect x="14" y="20" width="92" height="62" rx="9" fill="none" stroke="#0b6d9c" stroke-width="5"/>
@@ -376,7 +347,6 @@
         <span class="sub">ciberseguridad</span>
       </div>
     </div>
-
     <div class="title-block">
       <h1>PHISH<span>LAB</span></h1>
       <p class="subtitle">forensic mail & URL analyzer</p>
@@ -394,13 +364,12 @@
   </div>
 
   <div id="view-upload">
-    <div class="drop" id="drop">
-      <div class="drop-icon">📩</div>
+    <div class="upload-box" id="uploadBox">
+      <div class="upload-icon">📩</div>
       <p style="margin:0; font-size:15px; color:var(--txt);">
-        <strong>Arrastra y suelta tu archivo .eml aquí</strong>
+        <strong>Selecciona tu archivo .eml</strong>
       </p>
-      <div class="drop-zone">SUELTA AQUÍ TU .EML</div>
-      <p class="drop-sub">o también puedes seleccionarlo manualmente</p>
+      <p class="drop-sub" style="color:var(--dim); font-size:12px;">o elige un archivo desde tu dispositivo</p>
       <form id="form">
         <input type="file" id="file" accept=".eml,message/rfc822" required>
         <br>
@@ -450,17 +419,14 @@
 
   <div class="panel" id="help-panel">
     <h2>📖 Guía rápida de uso</h2>
-    <p class="small" style="margin-top:0;">
-      Todo el análisis ocurre en tu navegador. Busca una palabra o revisa las tarjetas.
-    </p>
+    <p class="small" style="margin-top:0;">Todo el análisis ocurre en tu navegador. Busca una palabra o revisa las tarjetas.</p>
     <input type="text" id="helpSearch" class="help-search" placeholder="🔎 Buscar en la guía: eml, outlook, urls, riesgo...">
 
     <div class="help-grid">
-
       <div class="help-card blue" data-help>
         <h3>🧭 1) Formas de analizar</h3>
         <ul class="step-list">
-          <li><span class="step-num">1</span><span><strong>Correo (.eml):</strong> arrastra el archivo a la zona 📩 o pulsa “Seleccionar archivo” y luego “Analizar archivo seleccionado”.</span></li>
+          <li><span class="step-num">1</span><span><strong>Correo (.eml):</strong> pulsa “Seleccionar archivo”, elige tu <code>.eml</code> y pulsa “Analizar archivo seleccionado”.</span></li>
           <li><span class="step-num">2</span><span><strong>Texto crudo:</strong> pega cabeceras y cuerpo en el panel 📝 y pulsa “Analizar texto crudo”.</span></li>
           <li><span class="step-num">3</span><span><strong>URL(s):</strong> en el panel 🔗 pega uno o varios enlaces (uno por línea) y pulsa “Analizar URL(s)”.</span></li>
           <li><span class="step-num">✨</span><span><strong>Ejemplo:</strong> pulsa “👀 Ver ejemplo en acción” arriba para analizar un correo de phishing de demostración al instante.</span></li>
@@ -469,18 +435,10 @@
 
       <div class="help-card purple" data-help>
         <h3>📩 2) Cómo obtener el .eml</h3>
-        <div class="sub-box">
-          <strong>Gmail (web):</strong> abre el correo → menú ⋮ → <em>Descargar original</em>.
-        </div>
-        <div class="sub-box">
-          <strong>Outlook (web):</strong> abre el correo → ⋯ → <em>Ver</em> → <em>Ver código fuente</em>, o “Guardar como” <code>.eml</code>.
-        </div>
-        <div class="sub-box">
-          <strong>Thunderbird:</strong> selecciona el correo → <em>Archivo → Guardar como → Archivo</em> (<code>.eml</code>).
-        </div>
-        <div class="sub-box">
-          <strong>Apple Mail:</strong> arrastra el correo al escritorio o <em>Archivo → Guardar como → Formato sin procesar</em>.
-        </div>
+        <div class="sub-box"><strong>Gmail (web):</strong> abre el correo → menú ⋮ → <em>Descargar original</em>.</div>
+        <div class="sub-box"><strong>Outlook (web):</strong> abre el correo → ⋯ → <em>Ver</em> → <em>Ver código fuente</em>, o “Guardar como” <code>.eml</code>.</div>
+        <div class="sub-box"><strong>Thunderbird:</strong> selecciona el correo → <em>Archivo → Guardar como → Archivo</em> (<code>.eml</code>).</div>
+        <div class="sub-box"><strong>Apple Mail:</strong> arrastra el correo al escritorio o <em>Archivo → Guardar como → Formato sin procesar</em>.</div>
         <p class="small">Si no puedes descargar .eml, copia las cabeceras completas y el cuerpo y pégalos en el panel 📝 de texto crudo.</p>
       </div>
 
@@ -491,8 +449,7 @@
             <span class="pill low">BAJO &lt;25</span>
             <span class="pill med">MEDIO 25–49</span>
             <span class="pill high">ALTO 50–74</span>
-            <span class="pill crit">CRÍTICO ≥75</span>
-          </span></li>
+            <span class="pill crit">CRÍTICO ≥75</span></span></li>
           <li><span class="step-num">2</span><span><strong>Cabeceras clave:</strong> From, Return-Path y Reply-To. Si no coinciden, es señal de alerta.</span></li>
           <li><span class="step-num">3</span><span><strong>Hallazgos:</strong> SPF/DKIM/DMARC, marcas imitadas, URLs sospechosas, adjuntos peligrosos.</span></li>
           <li><span class="step-num">4</span><span><strong>URLs:</strong> se puntúan por IP directa, acortadores, TLD sospechosos, punycode, subdominios y keywords.</span></li>
@@ -528,18 +485,16 @@
           <li><span class="step-num">4</span><span>Pulsa <strong>“✉️ Enviar por correo”</strong> para abrir tu cliente con el resumen.</span></li>
         </ul>
       </div>
-
     </div>
 
-    <div class="help-foot">
-      PhishLab · Diana Maldonado Ciberseguridad · Análisis 100% local en tu navegador
-    </div>
+    <div class="help-foot">PhishLab · Diana Maldonado Ciberseguridad · Análisis 100% local en tu navegador</div>
   </div>
 
-  <div class="footer">
-    PhishLab · Diana Maldonado Ciberseguridad · Análisis 100% local en tu navegador
-  </div>
+  <div class="footer">PhishLab · Diana Maldonado Ciberseguridad · Análisis 100% local en tu navegador</div>
 </div>
+
+<!-- Botón flotante de volver -->
+<button type="button" class="floating-back" id="floatingBack">← Volver</button>
 
 <script>
 // ---------- Tema ----------
@@ -595,9 +550,8 @@ function parseHeaders(text) {
   const headers = {};
   let key = null;
   for (const line of text.split(/\r?\n/)) {
-    if (/^\s/.test(line) && key) {
-      headers[key] += " " + line.trim();
-    } else {
+    if (/^\s/.test(line) && key) headers[key] += " " + line.trim();
+    else {
       const i = line.indexOf(":");
       if (i > 0) {
         key = line.slice(0, i).trim().toLowerCase();
@@ -659,9 +613,7 @@ function analyzeUrl(url) {
     return { url, host: "", score: 0, reasons: ["URL inválida"] };
   }
   const host = p.hostname.toLowerCase();
-  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
-    score += 25; reasons.push(`Usa IP directa en vez de dominio (${host})`);
-  }
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) { score += 25; reasons.push(`Usa IP directa en vez de dominio (${host})`); }
   if (SHORTENERS.has(host)) { score += 20; reasons.push("Acortador de URL conocido"); }
   for (const tld of SUSPICIOUS_TLDS) {
     if (host.endsWith(tld)) { score += 15; reasons.push(`TLD sospechoso (${tld})`); break; }
@@ -709,7 +661,7 @@ async function extractAttachments(parts) {
   return out;
 }
 
-// ---------- Ejemplo de phishing ----------
+// ---------- Ejemplo ----------
 const DEMO_EML = `From: "Banco Seguro" <alerta@bancoseguro-login.tk>
 Return-Path: <bounce@mailer-random.xyz>
 Reply-To: <soporte@bancoseguro-login.tk>
@@ -734,7 +686,7 @@ Content-Transfer-Encoding: base64
 TVqQAAMAAAAEAAAA//8AALgAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAA4fug4AtAnNIbgBTM0hVGhpcyBwcm9ncmFtIGNhbm5vdCBiZSBydW4gaW4gRE9TIG1vZGUuDQ0KJAAAAAAAAABQRQAATAEDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 --BOUNDARY_DEMO--`;
 
-// ---------- Análisis principal ----------
+// ---------- Análisis ----------
 async function analyzeEmil(raw) {
   const { headers: hText } = splitHeaderBody(raw);
   const headers = parseHeaders(hText);
@@ -758,13 +710,11 @@ async function analyzeEmil(raw) {
   const fromDom = domainOf(fromHdr);
   const rpDom = domainOf(returnPath);
   if (fromDom && rpDom && fromDom !== rpDom) {
-    score += 15; findings.push({ sev: "alta",
-      msg: `Dominio From (${fromDom}) ≠ Return-Path (${rpDom})` });
+    score += 15; findings.push({ sev: "alta", msg: `Dominio From (${fromDom}) ≠ Return-Path (${rpDom})` });
   }
   const rtDom = domainOf(replyTo);
   if (rtDom && fromDom && rtDom !== fromDom) {
-    score += 10; findings.push({ sev: "media",
-      msg: `Reply-To apunta a otro dominio (${rtDom})` });
+    score += 10; findings.push({ sev: "media", msg: `Reply-To apunta a otro dominio (${rtDom})` });
   }
   const urls = extractUrls(parts);
   const urlAnalyses = urls.map(analyzeUrl);
@@ -774,21 +724,17 @@ async function analyzeEmil(raw) {
       findings.push({ sev: "media", msg: `URL sospechosa (${ua.score}): ${ua.url}` });
     }
   }
-  if (urls.length > 8) {
-    score += 10; findings.push({ sev: "media", msg: `Muchas URLs en el cuerpo (${urls.length})` });
-  }
+  if (urls.length > 8) { score += 10; findings.push({ sev: "media", msg: `Muchas URLs en el cuerpo (${urls.length})` }); }
   const attachments = await extractAttachments(parts);
   for (const a of attachments) {
     if (SUSPICIOUS_EXTS.has(a.ext)) {
-      score += 30;
-      findings.push({ sev: "crítica", msg: `Adjunto con extensión peligrosa: ${a.name} (${a.ext})` });
+      score += 30; findings.push({ sev: "crítica", msg: `Adjunto con extensión peligrosa: ${a.name} (${a.ext})` });
     }
   }
   if (fromDom) {
     for (const brand of ["paypal","banc","amazon","microsoft","google","netflix","dhl","correos","cne","sri"]) {
       if (fromDom.includes(brand) && !fromDom.endsWith(brand + ".com")) {
-        score += 10;
-        findings.push({ sev: "media", msg: `Dominio '${fromDom}' imita la marca '${brand}'` });
+        score += 10; findings.push({ sev: "media", msg: `Dominio '${fromDom}' imita la marca '${brand}'` });
         break;
       }
     }
@@ -799,23 +745,17 @@ async function analyzeEmil(raw) {
   else if (score >= 50) { level = "ALTO"; cls = "high"; }
   else if (score >= 25) { level = "MEDIO"; cls = "med"; }
   else { level = "BAJO"; cls = "low"; }
-
-  return { subject, from: fromHdr, returnPath, replyTo, fromDom,
-           score, level, cls, findings, urls: urlAnalyses, attachments };
+  return { subject, from: fromHdr, returnPath, replyTo, fromDom, score, level, cls, findings, urls: urlAnalyses, attachments };
 }
 
-// ---------- Análisis de URL(s) ----------
 function analyzeUrlBatch(list) {
   const clean = list.map(u => u.trim()).filter(Boolean);
   if (!clean.length) return null;
   const urlAnalyses = clean.map(analyzeUrl);
-  let maxScore = 0;
-  const findings = [];
+  let maxScore = 0; const findings = [];
   for (const ua of urlAnalyses) {
     maxScore = Math.max(maxScore, ua.score);
-    for (const r of ua.reasons) {
-      findings.push({ sev: ua.score >= 50 ? "alta" : "media", msg: `${r} — ${ua.host || ua.url}` });
-    }
+    for (const r of ua.reasons) findings.push({ sev: ua.score >= 50 ? "alta" : "media", msg: `${r} — ${ua.host || ua.url}` });
   }
   const score = Math.min(maxScore, 100);
   let level, cls;
@@ -823,30 +763,15 @@ function analyzeUrlBatch(list) {
   else if (score >= 50) { level = "ALTO"; cls = "high"; }
   else if (score >= 25) { level = "MEDIO"; cls = "med"; }
   else { level = "BAJO"; cls = "low"; }
-  return {
-    subject: clean.length === 1 ? clean[0] : `Análisis de ${clean.length} URLs`,
-    from: "", returnPath: "", replyTo: "", fromDom: "",
-    score, level, cls,
-    findings,
-    urls: urlAnalyses,
-    attachments: []
-  };
+  return { subject: clean.length === 1 ? clean[0] : `Análisis de ${clean.length} URLs`,
+           from: "", returnPath: "", replyTo: "", fromDom: "", score, level, cls, findings, urls: urlAnalyses, attachments: [] };
 }
 
 // ---------- Historial ----------
-function getHistory() {
-  try { return JSON.parse(localStorage.getItem("phishlab-history") || "[]"); }
-  catch(e) { return []; }
-}
+function getHistory() { try { return JSON.parse(localStorage.getItem("phishlab-history") || "[]"); } catch(e) { return []; } }
 function saveHistory(r) {
   const h = getHistory();
-  h.unshift({
-    at: new Date().toISOString(),
-    subject: r.subject,
-    score: r.score,
-    level: r.level,
-    cls: r.cls
-  });
+  h.unshift({ at: new Date().toISOString(), subject: r.subject, score: r.score, level: r.level, cls: r.cls });
   localStorage.setItem("phishlab-history", JSON.stringify(h.slice(0, 5)));
   renderHistory();
 }
@@ -854,11 +779,7 @@ function renderHistory() {
   const h = getHistory();
   const el = document.getElementById("histList");
   if (!h.length) { el.innerHTML = `<p class="small">Aún no hay análisis.</p>`; return; }
-  el.innerHTML = h.map(x => `
-    <div class="hist-item">
-      <span>${esc(x.subject || "(sin asunto)")}</span>
-      <span class="badge ${x.cls}">${x.score} · ${x.level}</span>
-    </div>`).join("");
+  el.innerHTML = h.map(x => `<div class="hist-item"><span>${esc(x.subject || "(sin asunto)")}</span><span class="badge ${x.cls}">${x.score} · ${x.level}</span></div>`).join("");
 }
 
 // ---------- Render ----------
@@ -874,18 +795,9 @@ function summaryText(r) {
   if (r.from) lines.push(`From: ${r.from}`);
   if (r.returnPath) lines.push(`Return-Path: ${r.returnPath}`);
   if (r.replyTo) lines.push(`Reply-To: ${r.replyTo}`);
-  if (r.findings.length) {
-    lines.push("Hallazgos:");
-    for (const f of r.findings) lines.push(`- [${f.sev}] ${f.msg}`);
-  }
-  if (r.urls.length) {
-    lines.push(`URLs (${r.urls.length}):`);
-    for (const u of r.urls) lines.push(`- (${u.score}) ${u.url}`);
-  }
-  if (r.attachments.length) {
-    lines.push(`Adjuntos (${r.attachments.length}):`);
-    for (const a of r.attachments) lines.push(`- ${a.name} (${a.size} B) SHA-256: ${a.sha256}`);
-  }
+  if (r.findings.length) { lines.push("Hallazgos:"); for (const f of r.findings) lines.push(`- [${f.sev}] ${f.msg}`); }
+  if (r.urls.length) { lines.push(`URLs (${r.urls.length}):`); for (const u of r.urls) lines.push(`- (${u.score}) ${u.url}`); }
+  if (r.attachments.length) { lines.push(`Adjuntos (${r.attachments.length}):`); for (const a of r.attachments) lines.push(`- ${a.name} (${a.size} B) SHA-256: ${a.sha256}`); }
   return lines.join("\n");
 }
 
@@ -903,40 +815,19 @@ function renderResult(r) {
          <button type="button" class="filter-btn ${currentFilter==='high'?'active':''}" data-f="high">Alta/Crítica</button>
          <button type="button" class="filter-btn ${currentFilter==='low'?'active':''}" data-f="low">Media/Info</button>
        </div>
-       <table><tr><th>Severidad</th><th>Detalle</th></tr>${
-        shownFindings.map(f => `<tr><td class="sev-${esc(f.sev)}">${esc(f.sev.toUpperCase())}</td>
-          <td>${esc(f.msg)}</td></tr>`).join("")
-      }</table>`
+       <table><tr><th>Severidad</th><th>Detalle</th></tr>${shownFindings.map(f => `<tr><td class="sev-${esc(f.sev)}">${esc(f.sev.toUpperCase())}</td><td>${esc(f.msg)}</td></tr>`).join("")}</table>`
     : `<p class="small">Sin hallazgos relevantes.</p>`;
 
   const urlsHtml = r.urls.length
-    ? `<table><tr><th>Puntaje</th><th>Host</th><th>Motivos</th></tr>${
-        r.urls.map(u => `<tr><td>${u.score}</td>
-          <td class="mono">${esc(u.host || "—")}</td>
-          <td class="small">${u.reasons.map(esc).join("<br>")}
-            <div class="mono">${esc(u.url)}</div></td></tr>`).join("")
-      }</table>`
+    ? `<table><tr><th>Puntaje</th><th>Host</th><th>Motivos</th></tr>${r.urls.map(u => `<tr><td>${u.score}</td><td class="mono">${esc(u.host || "—")}</td><td class="small">${u.reasons.map(esc).join("<br>")}<div class="mono">${esc(u.url)}</div></td></tr>`).join("")}</table>`
     : `<p class="small">No se encontraron URLs.</p>`;
 
   const attHtml = r.attachments.length
-    ? `<table><tr><th>Nombre</th><th>Tamaño</th><th>Ext</th><th>SHA-256</th></tr>${
-        r.attachments.map(a => `<tr><td>${esc(a.name)}</td><td>${a.size} B</td>
-          <td>${esc(a.ext || "—")}</td>
-          <td class="mono">${esc(a.sha256)}
-            <button type="button" class="filter-btn" data-copy="${esc(a.sha256)}">📋</button>
-          </td></tr>`).join("")
-      }</table>`
+    ? `<table><tr><th>Nombre</th><th>Tamaño</th><th>Ext</th><th>SHA-256</th></tr>${r.attachments.map(a => `<tr><td>${esc(a.name)}</td><td>${a.size} B</td><td>${esc(a.ext || "—")}</td><td class="mono">${esc(a.sha256)}<button type="button" class="filter-btn" data-copy="${esc(a.sha256)}">📋</button></td></tr>`).join("")}</table>`
     : `<p class="small">Sin adjuntos.</p>`;
 
   const headersBlock = (r.from || r.returnPath || r.replyTo)
-    ? `<div class="panel">
-        <h2>📨 Cabeceras clave</h2>
-        <div class="kv">
-          <div class="k">From</div><div class="mono">${esc(r.from || "(vacío)")}</div>
-          <div class="k">Return-Path</div><div class="mono">${esc(r.returnPath || "(vacío)")}</div>
-          <div class="k">Reply-To</div><div class="mono">${esc(r.replyTo || "(vacío)")}</div>
-        </div>
-      </div>` : "";
+    ? `<div class="panel"><h2>📨 Cabeceras clave</h2><div class="kv"><div class="k">From</div><div class="mono">${esc(r.from || "(vacío)")}</div><div class="k">Return-Path</div><div class="mono">${esc(r.returnPath || "(vacío)")}</div><div class="k">Reply-To</div><div class="mono">${esc(r.replyTo || "(vacío)")}</div></div></div>` : "";
 
   const shareBlock = `
     <div class="panel">
@@ -953,30 +844,15 @@ function renderResult(r) {
   return `
     <div class="panel hero">
       <div class="score ${r.cls}" style="color: var(--${r.cls})">${r.score}</div>
-      <div>
-        <div class="badge ${r.cls}">${r.level} RIESGO</div>
-        <div class="small" style="margin-top:6px;">Puntaje heurístico 0–100</div>
-      </div>
-      <div style="flex:1;">
-        <div class="small">Asunto / URL</div>
-        <div>${esc(r.subject || "(sin asunto)")}</div>
-      </div>
+      <div><div class="badge ${r.cls}">${r.level} RIESGO</div><div class="small" style="margin-top:6px;">Puntaje heurístico 0–100</div></div>
+      <div style="flex:1;"><div class="small">Asunto / URL</div><div>${esc(r.subject || "(sin asunto)")}</div></div>
     </div>
     ${headersBlock}
-    <div class="panel">
-      <h2>🚩 Hallazgos (${r.findings.length})</h2>
-      ${findingsHtml}
-    </div>
-    <div class="panel">
-      <h2>🔗 URLs (${r.urls.length})</h2>
-      ${urlsHtml}
-    </div>
-    <div class="panel">
-      <h2>📎 Adjuntos (${r.attachments.length})</h2>
-      ${attHtml}
-    </div>
+    <div class="panel"><h2>🚩 Hallazgos (${r.findings.length})</h2>${findingsHtml}</div>
+    <div class="panel"><h2>🔗 URLs (${r.urls.length})</h2>${urlsHtml}</div>
+    <div class="panel"><h2>📎 Adjuntos (${r.attachments.length})</h2>${attHtml}</div>
     ${shareBlock}
-    <a class="back" id="back">← Analizar otro correo o URL</a>
+    <button type="button" class="back-btn" id="back">← Volver / Analizar otro</button>
   `;
 }
 
@@ -988,7 +864,6 @@ const viewResult = document.getElementById("view-result");
 const demoCta = document.getElementById("demoCta");
 const btn = document.getElementById("btn");
 const btnDemo = document.getElementById("btnDemo");
-const drop = document.getElementById("drop");
 const rawInput = document.getElementById("rawInput");
 const btnRaw = document.getElementById("btnRaw");
 const urlBatchInput = document.getElementById("urlBatchInput");
@@ -997,6 +872,7 @@ const fileInput = document.getElementById("file");
 const fileReady = document.getElementById("fileReady");
 const processingNote = document.getElementById("processingNote");
 const btnClearFile = document.getElementById("btnClearFile");
+const floatingBack = document.getElementById("floatingBack");
 
 let pendingFile = null;
 
@@ -1017,15 +893,25 @@ function showFileReady(file) {
   btnClearFile.style.display = "inline-block";
 }
 
-fileInput.addEventListener("change", () => {
-  showFileReady(fileInput.files[0] || null);
-});
+fileInput.addEventListener("change", () => showFileReady(fileInput.files[0] || null));
+btnClearFile.addEventListener("click", () => { fileInput.value = ""; showFileReady(null); errBox.hidden = true; });
 
-btnClearFile.addEventListener("click", () => {
-  fileInput.value = "";
+function goBackToUpload() {
+  viewResult.hidden = true;
+  viewUpload.hidden = false;
+  demoCta.hidden = false;
+  floatingBack.classList.remove("show");
+  form.reset();
   showFileReady(null);
+  btn.disabled = false; btn.textContent = "🔍 Analizar correo (.eml)";
+  btnRaw.disabled = false; btnRaw.textContent = "🧪 Analizar texto crudo";
+  btnBatchUrl.disabled = false; btnBatchUrl.textContent = "🔗 Analizar URL(s)";
+  rawInput.value = "";
+  urlBatchInput.value = "";
   errBox.hidden = true;
-});
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+floatingBack.addEventListener("click", goBackToUpload);
 
 function attachResultListeners() {
   document.querySelectorAll(".filter-btn[data-f]").forEach(b => {
@@ -1042,19 +928,8 @@ function attachResultListeners() {
     });
   });
   const backEl = document.getElementById("back");
-  if (backEl) {
-    backEl.addEventListener("click", () => {
-      viewResult.hidden = true; viewUpload.hidden = false;
-      demoCta.hidden = false;
-      form.reset();
-      showFileReady(null);
-      btn.disabled = false; btn.textContent = "🔍 Analizar correo (.eml)";
-      btnRaw.disabled = false; btnRaw.textContent = "🧪 Analizar texto crudo";
-      btnBatchUrl.disabled = false; btnBatchUrl.textContent = "🔗 Analizar URL(s)";
-      rawInput.value = "";
-      urlBatchInput.value = "";
-    });
-  }
+  if (backEl) backEl.addEventListener("click", goBackToUpload);
+
   const jsonBtn = document.getElementById("btnDownloadJson");
   if (jsonBtn) {
     jsonBtn.addEventListener("click", () => {
@@ -1104,8 +979,10 @@ function showResult(r) {
   viewUpload.hidden = true;
   demoCta.hidden = true;
   viewResult.hidden = false;
+  floatingBack.classList.add("show");
   saveHistory(r);
   attachResultListeners();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 async function handleFile(file) {
@@ -1141,36 +1018,6 @@ btnDemo.addEventListener("click", async () => {
   } catch (err) {
     errBox.textContent = "Error al cargar ejemplo: " + err.message;
     errBox.hidden = false;
-  }
-});
-
-drop.addEventListener("dragover", (e) => {
-  e.preventDefault();
-  drop.classList.add("dragover");
-});
-drop.addEventListener("dragleave", () => drop.classList.remove("dragover"));
-drop.addEventListener("drop", async (e) => {
-  e.preventDefault();
-  drop.classList.remove("dragover");
-  const f = e.dataTransfer.files?.[0];
-  if (f) {
-    // Manual: solo muestra el archivo listo, no analiza automáticamente
-    showFileReady(f);
-    btn.focus();
-  }
-});
-
-window.addEventListener("dragover", (e) => {
-  if (e.dataTransfer?.types?.includes("Files")) e.preventDefault();
-});
-window.addEventListener("drop", async (e) => {
-  if (e.dataTransfer?.files?.length) {
-    e.preventDefault();
-    if (!viewUpload.hidden) {
-      const f = e.dataTransfer.files[0];
-      showFileReady(f);
-      btn.focus();
-    }
   }
 });
 
