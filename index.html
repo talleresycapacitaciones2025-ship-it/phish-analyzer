@@ -1,39 +1,161 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PhishLab · Diana Maldonado Ciberseguridad</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='12' width='48' height='32' rx='5' fill='none' stroke='%230b6d9c' stroke-width='4'/%3E%3Crect x='26' y='24' width='12' height='14' rx='2' fill='%237a1fa2'/%3E%3Cpath d='M29 24v-3a3 3 0 016 0v3' fill='none' stroke='%237a1fa2' stroke-width='3'/%3E%3Cpath d='M22 20a10 10 0 0120 0' fill='none' stroke='%230b6d9c' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='26' y='46' width='12' height='4' fill='%230b6d9c'/%3E%3C/svg%3E">
 <style>
-  :root { --bg:#0b0f14; --panel:#111823; --border:#1e2a3a; --txt:#c7d3e0;
-          --dim:#6b7b8f; --low:#22c55e; --med:#eab308; --high:#f97316; --crit:#ef4444;
-          --brand-blue:#0b6d9c; --brand-purple:#7a1fa2; }
+  :root {
+    --bg:#0b0f14; --panel:#111823; --panel2:#0d141d; --border:#1e2a3a;
+    --txt:#c7d3e0; --dim:#6b7b8f;
+    --low:#22c55e; --med:#eab308; --high:#f97316; --crit:#ef4444;
+    --brand-blue:#0b6d9c; --brand-purple:#7a1fa2;
+    --accent:#3b82f6; --accent-hover:#2563eb;
+    --mono:#8ba3bd;
+  }
+  html[data-theme="light"] {
+    --bg:#f4f6f9; --panel:#ffffff; --panel2:#eef2f7; --border:#d6dee8;
+    --txt:#1f2a37; --dim:#5b6b7d;
+    --brand-blue:#0b6d9c; --brand-purple:#7a1fa2;
+    --accent:#2563eb; --accent-hover:#1d4ed8;
+    --mono:#334155;
+  }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-         background: var(--bg); color: var(--txt); }
+  body {
+    margin:0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--bg); color: var(--txt); transition: background .2s, color .2s;
+  }
   .wrap { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
-  h1, h2 { color:#e6edf3; letter-spacing: 1px; font-weight: 600; }
-  h1 span { color:#3b82f6; }
+  h1, h2 { color: var(--txt); letter-spacing: 1px; font-weight: 600; }
   h2 { font-size: 16px; margin-top: 0; }
-  .panel { background: var(--panel); border:1px solid var(--border); border-radius: 12px;
-           padding: 20px; margin-top: 20px; }
+  .panel {
+    background: var(--panel); border:1px solid var(--border); border-radius: 12px;
+    padding: 20px; margin-top: 20px;
+  }
 
-  /* Cabecera con logo */
-  .topbar { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .hero-header {
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; gap:18px; margin-bottom:24px; margin-top:10px;
+    position:relative;
+  }
   .logo { display:flex; align-items:center; gap:14px; }
   .logo svg { width:72px; height:72px; flex-shrink:0; }
-  .logo-text { display:flex; flex-direction:column; line-height:1.1; }
+  .logo-text { display:flex; flex-direction:column; line-height:1.1; text-align:left; }
   .logo-text .name { font-size:20px; color:var(--brand-blue); letter-spacing:1px; }
-  .logo-text .sub { font-size:12px; color:var(--brand-purple); letter-spacing:2px; text-transform:lowercase; }
+  .logo-text .sub { font-size:12px; color:var(--brand-purple); letter-spacing:2px; }
+  .title-block h1 { margin:0; font-size:28px; letter-spacing:2px; }
+  .title-block h1 span { color: var(--accent); }
+  .title-block .subtitle {
+    margin:4px 0 0; font-size:12px; color:var(--dim); letter-spacing:1px; text-transform:lowercase;
+  }
 
-  .drop { border: 2px dashed var(--border); padding: 40px; border-radius: 12px;
-          text-align: center; background: var(--panel); transition: .15s; }
-  .drop.dragover { border-color:#3b82f6; background: rgba(59,130,246,.08); }
-  button { background:#3b82f6; color:white; border:none; padding:12px 22px;
-           border-radius: 8px; cursor:pointer; font-size:14px; font-weight:bold; margin-top:15px; }
-  button:hover { background:#2563eb; }
-  button:disabled { background:#1e2a3a; cursor: wait; }
+  .theme-toggle {
+    position:absolute; top:0; right:0;
+    background: var(--panel2); color: var(--txt); border:1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; cursor:pointer; font-size:13px; font-weight:bold;
+    margin:0;
+  }
+  .theme-toggle:hover { border-color: var(--accent); }
+
+  .demo-cta {
+    display:flex; align-items:center; justify-content:space-between; gap:18px;
+    flex-wrap:wrap;
+    background: linear-gradient(90deg, rgba(122,31,162,.18), rgba(59,130,246,.12));
+    border:1px solid var(--brand-purple);
+    border-left:5px solid var(--brand-purple);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 20px;
+  }
+  .demo-cta .cta-text { flex:1; min-width:220px; }
+  .demo-cta .cta-title {
+    font-size:15px; font-weight:bold; color:var(--txt); letter-spacing:.5px; margin-bottom:4px;
+  }
+  .demo-cta .cta-desc { font-size:12px; color:var(--dim); line-height:1.5; }
+  .demo-cta button { margin-top:0; white-space:nowrap; }
+  .btn-demo { background: var(--brand-purple); }
+  .btn-demo:hover { background:#5e1780; }
+
+  .drop {
+    border: 3px dashed var(--border);
+    border-radius: 16px;
+    padding: 34px 24px 28px;
+    text-align: center;
+    background: var(--panel);
+    transition: .15s;
+    position: relative;
+  }
+  .drop.dragover {
+    border-color: var(--accent);
+    background: rgba(59,130,246,.10);
+    box-shadow: 0 0 0 4px rgba(59,130,246,.12);
+  }
+  .drop-icon {
+    font-size: 42px;
+    line-height: 1;
+    margin-bottom: 8px;
+    opacity: .9;
+  }
+  .drop-zone {
+    display: inline-block;
+    margin: 14px auto 6px;
+    padding: 10px 22px;
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    background: rgba(59,130,246,.08);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .drop-sub {
+    font-size: 12px;
+    color: var(--dim);
+    margin-top: 6px;
+  }
+  .drop form { margin: 0; }
+  .drop input[type=file] { margin-top: 10px; color: var(--txt); }
+
+  .file-ready {
+    display: none;
+    margin: 14px auto 4px;
+    padding: 10px 14px;
+    max-width: 520px;
+    background: rgba(34,197,94,.12);
+    border: 1px solid var(--low);
+    border-radius: 10px;
+    color: var(--low);
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+    word-break: break-all;
+  }
+  .file-ready.show { display: block; }
+
+  .processing-note {
+    display: none;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: bold;
+    letter-spacing: .5px;
+  }
+  .processing-note.show { display: block; }
+
+  button {
+    background: var(--accent); color:#fff; border:none; padding:12px 22px;
+    border-radius: 8px; cursor:pointer; font-size:14px; font-weight:bold; margin-top:15px;
+  }
+  button:hover { background: var(--accent-hover); }
+  button:disabled { background: var(--border); cursor: wait; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+  .btn-secondary { background: var(--panel2); color: var(--txt); border:1px solid var(--border); }
+  .btn-secondary:hover { background: var(--border); }
+
   .hero { display:flex; align-items:center; gap: 30px; flex-wrap: wrap; }
   .score { font-size: 56px; font-weight: bold; line-height:1; }
   .badge { display:inline-block; padding:4px 12px; border-radius: 999px; font-size: 12px;
@@ -42,6 +164,7 @@
   .badge.med { background: rgba(234,179,8,.15); color: var(--med); border:1px solid var(--med); }
   .badge.high { background: rgba(249,115,22,.15); color: var(--high); border:1px solid var(--high); }
   .badge.crit { background: rgba(239,68,68,.15); color: var(--crit); border:1px solid var(--crit); }
+
   table { width:100%; border-collapse: collapse; }
   th, td { padding: 10px; text-align:left; border-bottom:1px solid var(--border);
            font-size: 13px; vertical-align: top; }
@@ -49,45 +172,200 @@
   .sev-alta, .sev-crítica { color: var(--crit); font-weight: bold; }
   .sev-media { color: var(--med); }
   .sev-info { color: var(--dim); }
-  .mono { font-family: ui-monospace, monospace; font-size: 12px; color:#8ba3bd; word-break: break-all; }
+  .mono { font-family: ui-monospace, monospace; font-size: 12px; color: var(--mono); word-break: break-all; }
   .kv { display:grid; grid-template-columns: 140px 1fr; gap: 6px 12px; font-size: 13px; }
   .kv .k { color: var(--dim); }
-  a { color:#3b82f6; text-decoration: none; }
+  a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
   .small { font-size: 12px; color: var(--dim); }
   .back { display:inline-block; margin-top: 20px; color: var(--dim); cursor: pointer; }
+  .back:hover { color: var(--txt); }
   .err { background: rgba(239,68,68,.15); border:1px solid var(--crit); color: var(--crit);
          padding: 12px; border-radius: 8px; margin-top: 15px; font-size: 13px; }
+  .ok { background: rgba(34,197,94,.15); border:1px solid var(--low); color: var(--low);
+        padding: 12px; border-radius: 8px; margin-top: 15px; font-size: 13px; }
   .row { display:flex; gap:10px; align-items:center; flex-wrap: wrap; margin-top:15px; }
-  .row input[type=text] { flex:1; min-width:260px; background:#0d141d; color:var(--txt);
-    border:1px solid var(--border); border-radius:8px; padding:12px 14px; font-family:inherit; font-size:14px; }
-  .row input[type=text]:focus { outline:none; border-color:#3b82f6; }
+  .row input[type=text], textarea {
+    background: var(--panel2); color: var(--txt); border:1px solid var(--border);
+    border-radius:8px; padding:12px 14px; font-family:inherit; font-size:14px;
+  }
+  .row input[type=text] { flex:1; min-width:260px; }
+  textarea { width:100%; min-height:150px; resize:vertical; }
   .sep { display:flex; align-items:center; gap:12px; color:var(--dim); font-size:12px; margin:22px 0 6px; }
   .sep::before, .sep::after { content:""; flex:1; height:1px; background:var(--border); }
   .footer { margin: 40px 0 20px; text-align:center; font-size:12px; color:var(--dim); }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+
+  .filter-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .filter-btn {
+    background: var(--panel2); color: var(--txt); border:1px solid var(--border);
+    border-radius: 6px; padding:6px 10px; font-size:12px; cursor:pointer; margin:0;
+    font-weight:normal;
+  }
+  .filter-btn.active { border-color: var(--accent); color: var(--accent); }
+
+  .hist-item {
+    display:flex; justify-content:space-between; gap:10px; align-items:center;
+    padding:8px 10px; border:1px solid var(--border); border-radius:8px;
+    margin-top:8px; font-size:12px; cursor:pointer; background: var(--panel2);
+  }
+  .hist-item:hover { border-color: var(--accent); }
+
+  .input-panel { border-left: 4px solid var(--accent); }
+  .input-panel.purple { border-left-color: var(--brand-purple); }
+  .input-panel h2 { display:flex; align-items:center; gap:8px; }
+  .input-panel .panel-desc {
+    font-size: 12px; color: var(--dim); margin: 0 0 10px; line-height: 1.5;
+  }
+
+  .help-search {
+    width:100%; margin-top:10px; background:var(--panel2); color:var(--txt);
+    border:1px solid var(--border); border-radius:8px; padding:10px 12px;
+    font-family:inherit; font-size:13px;
+  }
+  .help-search:focus { outline:none; border-color:var(--accent); }
+  .help-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .help-card {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 16px 18px;
+    line-height: 1.6;
+    font-size: 13px;
+  }
+  .help-card.hidden { display:none; }
+  .help-card h3 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--txt);
+    letter-spacing: .5px;
+  }
+  .help-card.blue   { border-left-color: var(--accent); }
+  .help-card.purple { border-left-color: var(--brand-purple); }
+  .help-card.amber  { border-left-color: var(--med); }
+  .help-card.green  { border-left-color: var(--low); }
+  .help-card.red    { border-left-color: var(--crit); }
+
+  .help-card.blue h3   { color: var(--accent); }
+  .help-card.purple h3 { color: #b07be0; }
+  .help-card.amber h3  { color: var(--med); }
+  .help-card.green h3  { color: var(--low); }
+  .help-card.red h3    { color: var(--crit); }
+  html[data-theme="light"] .help-card.purple h3 { color: var(--brand-purple); }
+
+  .help-card p { margin: 6px 0; }
+  .help-card code {
+    background: var(--panel);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--mono);
+    border: 1px solid var(--border);
+  }
+
+  .step-list { list-style: none; margin: 0; padding: 0; }
+  .step-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 8px 0;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .help-card.purple .step-num { background: var(--brand-purple); }
+  .help-card.amber .step-num  { background: var(--med); color:#111; }
+  .help-card.green .step-num  { background: var(--low); color:#111; }
+  .help-card.red .step-num    { background: var(--crit); }
+
+  .sub-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-size: 12px;
+  }
+  .sub-box strong { color: var(--txt); }
+  .sub-box .sub-steps { margin: 4px 0 0; padding-left: 18px; }
+  .sub-box .sub-steps li { margin: 3px 0; }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: .5px;
+    margin-right: 4px;
+  }
+  .pill.low  { background: rgba(34,197,94,.15);  color: var(--low);  border:1px solid var(--low); }
+  .pill.med  { background: rgba(234,179,8,.15);  color: var(--med);  border:1px solid var(--med); }
+  .pill.high { background: rgba(249,115,22,.15); color: var(--high); border:1px solid var(--high); }
+  .pill.crit { background: rgba(239,68,68,.15);  color: var(--crit); border:1px solid var(--crit); }
+
+  .help-foot {
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: var(--panel2);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--dim);
+    text-align: center;
+  }
+
+  @media (max-width: 780px) {
+    .help-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .logo svg { width: 56px; height: 56px; }
+    .title-block h1 { font-size: 22px; }
+    .logo-text .name { font-size: 16px; }
+    .theme-toggle { position:static; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <!-- CABECERA CON LOGO -->
-  <div class="topbar">
+  <header class="hero-header">
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">☀️ Claro</button>
+
     <div class="logo">
       <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Diana Maldonado ciberseguridad">
-        <!-- Monitor -->
         <rect x="14" y="20" width="92" height="62" rx="9" fill="none" stroke="#0b6d9c" stroke-width="5"/>
         <rect x="50" y="86" width="20" height="7" rx="2" fill="#0b6d9c"/>
         <rect x="38" y="93" width="44" height="5" rx="2.5" fill="#0b6d9c"/>
-        <!-- Señal wifi -->
         <path d="M38 42a22 22 0 0144 0" fill="none" stroke="#0b6d9c" stroke-width="4" stroke-linecap="round"/>
         <path d="M46 46a14 14 0 0128 0" fill="none" stroke="#0b6d9c" stroke-width="4" stroke-linecap="round"/>
-        <!-- Líneas de red -->
         <path d="M24 60h16M80 60h16" stroke="#0b6d9c" stroke-width="3" stroke-linecap="round"/>
         <circle cx="22" cy="60" r="3" fill="#0b6d9c"/>
         <circle cx="98" cy="60" r="3" fill="#0b6d9c"/>
         <circle cx="40" cy="56" r="2.5" fill="#0b6d9c"/>
         <circle cx="80" cy="56" r="2.5" fill="#0b6d9c"/>
-        <!-- Candado -->
         <rect x="48" y="52" width="24" height="26" rx="4" fill="#7a1fa2"/>
         <path d="M53 52v-6a7 7 0 0114 0v6" fill="none" stroke="#7a1fa2" stroke-width="4"/>
         <circle cx="60" cy="64" r="3" fill="#fff"/>
@@ -98,26 +376,63 @@
         <span class="sub">ciberseguridad</span>
       </div>
     </div>
-    <div style="flex:1; min-width:220px;">
-      <h1 style="margin:0;">PHISH<span>LAB</span> · <span class="small">forensic mail analyzer</span></h1>
+
+    <div class="title-block">
+      <h1>PHISH<span>LAB</span></h1>
+      <p class="subtitle">forensic mail & URL analyzer</p>
     </div>
+  </header>
+
+  <div class="demo-cta" id="demoCta">
+    <div class="cta-text">
+      <div class="cta-title">¿No tienes un correo a mano? 👀</div>
+      <div class="cta-desc">
+        Mira cómo funciona PhishLab con un correo de phishing de demostración: verás el puntaje de riesgo, las cabeceras, las URLs sospechosas y el adjunto peligroso en segundos.
+      </div>
+    </div>
+    <button type="button" id="btnDemo" class="btn-demo">👀 Ver ejemplo en acción</button>
   </div>
 
   <div id="view-upload">
     <div class="drop" id="drop">
+      <div class="drop-icon">📩</div>
+      <p style="margin:0; font-size:15px; color:var(--txt);">
+        <strong>Arrastra y suelta tu archivo .eml aquí</strong>
+      </p>
+      <div class="drop-zone">SUELTA AQUÍ TU .EML</div>
+      <p class="drop-sub">o también puedes seleccionarlo manualmente</p>
       <form id="form">
-        <p>Arrastra un <strong>.eml</strong> aquí o selecciónalo</p>
         <input type="file" id="file" accept=".eml,message/rfc822" required>
         <br>
-        <button type="submit" id="btn">🔍 Analizar archivo</button>
+        <div class="file-ready" id="fileReady"></div>
+        <div class="processing-note" id="processingNote">⏳ Procesando archivo…</div>
+        <button type="submit" id="btn">🔍 Analizar correo (.eml)</button>
+        <button type="button" id="btnClearFile" class="btn-secondary" style="display:none;">🧹 Limpiar</button>
       </form>
       <p class="small">100% local. Tu archivo nunca sale del navegador.</p>
     </div>
 
-    <div class="sep">o pega un enlace</div>
-    <div class="row">
-      <input type="text" id="urlInput" placeholder="https://ejemplo-sospechoso.tk/login/verify">
-      <button type="button" id="btnUrl">🔗 Analizar URL</button>
+    <div class="panel input-panel purple">
+      <h2>📝 Pegar cabeceras / contenido crudo (.eml)</h2>
+      <p class="panel-desc">
+        ¿No puedes descargar el archivo? Copia las cabeceras completas y el cuerpo del correo y pégalos aquí. Funciona igual que subir un <code>.eml</code>.
+      </p>
+      <textarea id="rawInput" placeholder="Pega aquí las cabeceras completas y el cuerpo del correo..."></textarea>
+      <div class="row">
+        <button type="button" id="btnRaw">🧪 Analizar texto crudo</button>
+      </div>
+    </div>
+
+    <div class="panel input-panel url-section">
+      <h2>🔗 Analizar cualquier URL (independiente del correo)</h2>
+      <p class="panel-desc">
+        Pega un enlace de un correo, SMS, WhatsApp, red social o web. También puedes pegar varias URLs (una por línea) para análisis por lotes.
+      </p>
+      <textarea id="urlBatchInput" placeholder="https://ejemplo-sospechoso.tk/login/verify&#10;https://bit.ly/3xYzAbC&#10;http://192.168.1.50/update"></textarea>
+      <div class="row">
+        <button type="button" id="btnBatchUrl">🔗 Analizar URL(s)</button>
+      </div>
+      <p class="small">Solo se analiza la cadena de la URL; no se descarga su contenido.</p>
     </div>
 
     <div id="error" class="err" hidden></div>
@@ -125,12 +440,133 @@
 
   <div id="view-result" hidden></div>
 
+  <div class="panel" id="hist-panel">
+    <h2>🕘 Historial local (últimos 5)</h2>
+    <div id="histList"><p class="small">Aún no hay análisis.</p></div>
+    <div class="actions">
+      <button type="button" class="btn-secondary" id="btnClearHist">🧹 Borrar historial</button>
+    </div>
+  </div>
+
+  <div class="panel" id="help-panel">
+    <h2>📖 Guía rápida de uso</h2>
+    <p class="small" style="margin-top:0;">
+      Todo el análisis ocurre en tu navegador. Busca una palabra o revisa las tarjetas.
+    </p>
+    <input type="text" id="helpSearch" class="help-search" placeholder="🔎 Buscar en la guía: eml, outlook, urls, riesgo...">
+
+    <div class="help-grid">
+
+      <div class="help-card blue" data-help>
+        <h3>🧭 1) Formas de analizar</h3>
+        <ul class="step-list">
+          <li><span class="step-num">1</span><span><strong>Correo (.eml):</strong> arrastra el archivo a la zona 📩 o pulsa “Seleccionar archivo” y luego “Analizar archivo seleccionado”.</span></li>
+          <li><span class="step-num">2</span><span><strong>Texto crudo:</strong> pega cabeceras y cuerpo en el panel 📝 y pulsa “Analizar texto crudo”.</span></li>
+          <li><span class="step-num">3</span><span><strong>URL(s):</strong> en el panel 🔗 pega uno o varios enlaces (uno por línea) y pulsa “Analizar URL(s)”.</span></li>
+          <li><span class="step-num">✨</span><span><strong>Ejemplo:</strong> pulsa “👀 Ver ejemplo en acción” arriba para analizar un correo de phishing de demostración al instante.</span></li>
+        </ul>
+      </div>
+
+      <div class="help-card purple" data-help>
+        <h3>📩 2) Cómo obtener el .eml</h3>
+        <div class="sub-box">
+          <strong>Gmail (web):</strong> abre el correo → menú ⋮ → <em>Descargar original</em>.
+        </div>
+        <div class="sub-box">
+          <strong>Outlook (web):</strong> abre el correo → ⋯ → <em>Ver</em> → <em>Ver código fuente</em>, o “Guardar como” <code>.eml</code>.
+        </div>
+        <div class="sub-box">
+          <strong>Thunderbird:</strong> selecciona el correo → <em>Archivo → Guardar como → Archivo</em> (<code>.eml</code>).
+        </div>
+        <div class="sub-box">
+          <strong>Apple Mail:</strong> arrastra el correo al escritorio o <em>Archivo → Guardar como → Formato sin procesar</em>.
+        </div>
+        <p class="small">Si no puedes descargar .eml, copia las cabeceras completas y el cuerpo y pégalos en el panel 📝 de texto crudo.</p>
+      </div>
+
+      <div class="help-card amber" data-help>
+        <h3>📊 3) Qué significa el resultado</h3>
+        <ul class="step-list">
+          <li><span class="step-num">1</span><span><strong>Puntaje 0–100:</strong>
+            <span class="pill low">BAJO &lt;25</span>
+            <span class="pill med">MEDIO 25–49</span>
+            <span class="pill high">ALTO 50–74</span>
+            <span class="pill crit">CRÍTICO ≥75</span>
+          </span></li>
+          <li><span class="step-num">2</span><span><strong>Cabeceras clave:</strong> From, Return-Path y Reply-To. Si no coinciden, es señal de alerta.</span></li>
+          <li><span class="step-num">3</span><span><strong>Hallazgos:</strong> SPF/DKIM/DMARC, marcas imitadas, URLs sospechosas, adjuntos peligrosos.</span></li>
+          <li><span class="step-num">4</span><span><strong>URLs:</strong> se puntúan por IP directa, acortadores, TLD sospechosos, punycode, subdominios y keywords.</span></li>
+          <li><span class="step-num">5</span><span><strong>Adjuntos:</strong> nombre, tamaño, extensión y huella SHA-256.</span></li>
+        </ul>
+      </div>
+
+      <div class="help-card green" data-help>
+        <h3>✅ 4) Buenas prácticas</h3>
+        <ul class="step-list">
+          <li><span class="step-num">✓</span><span>Todo se procesa <strong>en tu navegador</strong>; el correo no se sube a ningún servidor.</span></li>
+          <li><span class="step-num">✓</span><span>El análisis es <strong>heurístico</strong>: un puntaje bajo no garantiza seguridad, ni uno alto prueba fraude.</span></li>
+          <li><span class="step-num">✓</span><span>No sustituye un análisis forense completo (sandbox, reputación IP/dominio, cabeceras completas).</span></li>
+          <li><span class="step-num">✓</span><span>Al compartir, no se envía el correo original; solo el resumen.</span></li>
+        </ul>
+      </div>
+
+      <div class="help-card red" data-help>
+        <h3>⚠️ 5) Límites a tener en cuenta</h3>
+        <ul class="step-list">
+          <li><span class="step-num">!</span><span>Para URLs, solo se analiza la cadena; no se descarga el contenido de la web.</span></li>
+          <li><span class="step-num">!</span><span>Los resultados son orientativos y no constituyen un dictamen pericial.</span></li>
+          <li><span class="step-num">!</span><span>Si el correo está cifrado o en formatos no estándar, puede no extraerse toda la información.</span></li>
+        </ul>
+      </div>
+
+      <div class="help-card blue" data-help>
+        <h3>📥 6) Descargar y compartir</h3>
+        <ul class="step-list">
+          <li><span class="step-num">1</span><span>Tras analizar, pulsa <strong>“⬇️ Descargar resultado”</strong> para guardar el reporte.</span></li>
+          <li><span class="step-num">2</span><span>Pulsa <strong>“📋 Copiar resumen”</strong> para pegarlo en un correo o chat.</span></li>
+          <li><span class="step-num">3</span><span>Pulsa <strong>“📤 Compartir”</strong> para usar el menú nativo del dispositivo.</span></li>
+          <li><span class="step-num">4</span><span>Pulsa <strong>“✉️ Enviar por correo”</strong> para abrir tu cliente con el resumen.</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="help-foot">
+      PhishLab · Diana Maldonado Ciberseguridad · Análisis 100% local en tu navegador
+    </div>
+  </div>
+
   <div class="footer">
     PhishLab · Diana Maldonado Ciberseguridad · Análisis 100% local en tu navegador
   </div>
 </div>
 
 <script>
+// ---------- Tema ----------
+const root = document.documentElement;
+const themeToggle = document.getElementById("themeToggle");
+function applyTheme(t) {
+  root.setAttribute("data-theme", t);
+  themeToggle.textContent = t === "dark" ? "☀️ Claro" : "🌙 Oscuro";
+  localStorage.setItem("phishlab-theme", t);
+}
+const savedTheme = localStorage.getItem("phishlab-theme")
+  || (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+applyTheme(savedTheme);
+themeToggle.addEventListener("click", () => {
+  applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+});
+
+// ---------- Buscador de la guía ----------
+const helpSearch = document.getElementById("helpSearch");
+helpSearch.addEventListener("input", () => {
+  const q = helpSearch.value.trim().toLowerCase();
+  document.querySelectorAll("[data-help]").forEach(card => {
+    const text = card.textContent.toLowerCase();
+    card.classList.toggle("hidden", q && !text.includes(q));
+  });
+});
+
 // ---------- Constantes ----------
 const SHORTENERS = new Set(["bit.ly","tinyurl.com","t.co","goo.gl","ow.ly","is.gd",
   "buff.ly","rebrand.ly","cutt.ly","shorturl.at","rb.gy"]);
@@ -236,6 +672,8 @@ function analyzeUrl(url) {
   for (const kw of ["login","verify","secure","account","update","signin","confirm"]) {
     if (low.includes(kw)) { score += 5; reasons.push(`Keyword sensible: '${kw}'`); break; }
   }
+  if (p.protocol === "http:") { score += 10; reasons.push("Usa HTTP sin cifrar"); }
+  if (url.length > 120) { score += 5; reasons.push("URL muy larga"); }
   return { url, host, score, reasons };
 }
 async function sha256Hex(bytes) {
@@ -271,7 +709,32 @@ async function extractAttachments(parts) {
   return out;
 }
 
-// ---------- Análisis principal (archivo) ----------
+// ---------- Ejemplo de phishing ----------
+const DEMO_EML = `From: "Banco Seguro" <alerta@bancoseguro-login.tk>
+Return-Path: <bounce@mailer-random.xyz>
+Reply-To: <soporte@bancoseguro-login.tk>
+To: victima@example.com
+Subject: URGENTE: Verifica tu cuenta ahora
+Authentication-Results: spf=fail dkim=fail dmarc=fail
+Content-Type: multipart/mixed; boundary="BOUNDARY_DEMO"
+
+--BOUNDARY_DEMO
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<p>Estimado cliente,</p>
+<p>Hemos detectado actividad sospechosa. <a href="http://192.168.50.10/login/verify-account">Verifica tu cuenta ahora</a></p>
+<p>También puedes revisar en <a href="https://bit.ly/3xYzAbC">este enlace corto</a>.</p>
+
+--BOUNDARY_DEMO
+Content-Type: application/octet-stream; name="factura_urgente.exe"
+Content-Disposition: attachment; filename="factura_urgente.exe"
+Content-Transfer-Encoding: base64
+
+TVqQAAMAAAAEAAAA//8AALgAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAA4fug4AtAnNIbgBTM0hVGhpcyBwcm9ncmFtIGNhbm5vdCBiZSBydW4gaW4gRE9TIG1vZGUuDQ0KJAAAAAAAAABQRQAATAEDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+--BOUNDARY_DEMO--`;
+
+// ---------- Análisis principal ----------
 async function analyzeEmil(raw) {
   const { headers: hText } = splitHeaderBody(raw);
   const headers = parseHeaders(hText);
@@ -341,30 +804,107 @@ async function analyzeEmil(raw) {
            score, level, cls, findings, urls: urlAnalyses, attachments };
 }
 
-// ---------- Análisis solo URL ----------
-function analyzeUrlOnly(url) {
-  const ua = analyzeUrl(url);
-  const score = Math.min(ua.score, 100);
+// ---------- Análisis de URL(s) ----------
+function analyzeUrlBatch(list) {
+  const clean = list.map(u => u.trim()).filter(Boolean);
+  if (!clean.length) return null;
+  const urlAnalyses = clean.map(analyzeUrl);
+  let maxScore = 0;
+  const findings = [];
+  for (const ua of urlAnalyses) {
+    maxScore = Math.max(maxScore, ua.score);
+    for (const r of ua.reasons) {
+      findings.push({ sev: ua.score >= 50 ? "alta" : "media", msg: `${r} — ${ua.host || ua.url}` });
+    }
+  }
+  const score = Math.min(maxScore, 100);
   let level, cls;
   if (score >= 75) { level = "CRÍTICO"; cls = "crit"; }
   else if (score >= 50) { level = "ALTO"; cls = "high"; }
   else if (score >= 25) { level = "MEDIO"; cls = "med"; }
   else { level = "BAJO"; cls = "low"; }
   return {
-    subject: "(solo URL)",
+    subject: clean.length === 1 ? clean[0] : `Análisis de ${clean.length} URLs`,
     from: "", returnPath: "", replyTo: "", fromDom: "",
     score, level, cls,
-    findings: ua.reasons.map(r => ({ sev: "media", msg: r })),
-    urls: [ua],
+    findings,
+    urls: urlAnalyses,
     attachments: []
   };
 }
 
+// ---------- Historial ----------
+function getHistory() {
+  try { return JSON.parse(localStorage.getItem("phishlab-history") || "[]"); }
+  catch(e) { return []; }
+}
+function saveHistory(r) {
+  const h = getHistory();
+  h.unshift({
+    at: new Date().toISOString(),
+    subject: r.subject,
+    score: r.score,
+    level: r.level,
+    cls: r.cls
+  });
+  localStorage.setItem("phishlab-history", JSON.stringify(h.slice(0, 5)));
+  renderHistory();
+}
+function renderHistory() {
+  const h = getHistory();
+  const el = document.getElementById("histList");
+  if (!h.length) { el.innerHTML = `<p class="small">Aún no hay análisis.</p>`; return; }
+  el.innerHTML = h.map(x => `
+    <div class="hist-item">
+      <span>${esc(x.subject || "(sin asunto)")}</span>
+      <span class="badge ${x.cls}">${x.score} · ${x.level}</span>
+    </div>`).join("");
+}
+
 // ---------- Render ----------
+let lastResult = null;
+let currentFilter = "all";
+
+function summaryText(r) {
+  const lines = [];
+  lines.push("PhishLab · Diana Maldonado Ciberseguridad");
+  lines.push("Resultado del análisis:");
+  lines.push(`Puntaje: ${r.score}/100 · Nivel: ${r.level}`);
+  lines.push(`Asunto: ${r.subject || "(sin asunto)"}`);
+  if (r.from) lines.push(`From: ${r.from}`);
+  if (r.returnPath) lines.push(`Return-Path: ${r.returnPath}`);
+  if (r.replyTo) lines.push(`Reply-To: ${r.replyTo}`);
+  if (r.findings.length) {
+    lines.push("Hallazgos:");
+    for (const f of r.findings) lines.push(`- [${f.sev}] ${f.msg}`);
+  }
+  if (r.urls.length) {
+    lines.push(`URLs (${r.urls.length}):`);
+    for (const u of r.urls) lines.push(`- (${u.score}) ${u.url}`);
+  }
+  if (r.attachments.length) {
+    lines.push(`Adjuntos (${r.attachments.length}):`);
+    for (const a of r.attachments) lines.push(`- ${a.name} (${a.size} B) SHA-256: ${a.sha256}`);
+  }
+  return lines.join("\n");
+}
+
 function renderResult(r) {
+  const filterFindings = (list) => {
+    if (currentFilter === "all") return list;
+    if (currentFilter === "high") return list.filter(f => f.sev === "alta" || f.sev === "crítica");
+    return list.filter(f => f.sev === "media" || f.sev === "info");
+  };
+  const shownFindings = filterFindings(r.findings);
+
   const findingsHtml = r.findings.length
-    ? `<table><tr><th>Severidad</th><th>Detalle</th></tr>${
-        r.findings.map(f => `<tr><td class="sev-${esc(f.sev)}">${esc(f.sev.toUpperCase())}</td>
+    ? `<div class="filter-row">
+         <button type="button" class="filter-btn ${currentFilter==='all'?'active':''}" data-f="all">Todos (${r.findings.length})</button>
+         <button type="button" class="filter-btn ${currentFilter==='high'?'active':''}" data-f="high">Alta/Crítica</button>
+         <button type="button" class="filter-btn ${currentFilter==='low'?'active':''}" data-f="low">Media/Info</button>
+       </div>
+       <table><tr><th>Severidad</th><th>Detalle</th></tr>${
+        shownFindings.map(f => `<tr><td class="sev-${esc(f.sev)}">${esc(f.sev.toUpperCase())}</td>
           <td>${esc(f.msg)}</td></tr>`).join("")
       }</table>`
     : `<p class="small">Sin hallazgos relevantes.</p>`;
@@ -381,7 +921,10 @@ function renderResult(r) {
   const attHtml = r.attachments.length
     ? `<table><tr><th>Nombre</th><th>Tamaño</th><th>Ext</th><th>SHA-256</th></tr>${
         r.attachments.map(a => `<tr><td>${esc(a.name)}</td><td>${a.size} B</td>
-          <td>${esc(a.ext || "—")}</td><td class="mono">${a.sha256}</td></tr>`).join("")
+          <td>${esc(a.ext || "—")}</td>
+          <td class="mono">${esc(a.sha256)}
+            <button type="button" class="filter-btn" data-copy="${esc(a.sha256)}">📋</button>
+          </td></tr>`).join("")
       }</table>`
     : `<p class="small">Sin adjuntos.</p>`;
 
@@ -395,15 +938,27 @@ function renderResult(r) {
         </div>
       </div>` : "";
 
+  const shareBlock = `
+    <div class="panel">
+      <h2>📥 Descargar y compartir este resultado</h2>
+      <div class="actions">
+        <button type="button" class="btn-secondary" id="btnDownloadJson">⬇️ Descargar resultado</button>
+        <button type="button" class="btn-secondary" id="btnCopySummary">📋 Copiar resumen</button>
+        <button type="button" class="btn-secondary" id="btnShare">📤 Compartir</button>
+        <button type="button" class="btn-secondary" id="btnMail">✉️ Enviar por correo</button>
+      </div>
+      <p class="small" style="margin-top:12px;">El archivo de resultado contiene puntaje, hallazgos, URLs y hashes SHA-256 de adjuntos. No se envía el correo original.</p>
+    </div>`;
+
   return `
     <div class="panel hero">
-      <div class="score ${r.cls}">${r.score}</div>
+      <div class="score ${r.cls}" style="color: var(--${r.cls})">${r.score}</div>
       <div>
         <div class="badge ${r.cls}">${r.level} RIESGO</div>
         <div class="small" style="margin-top:6px;">Puntaje heurístico 0–100</div>
       </div>
       <div style="flex:1;">
-        <div class="small">Asunto</div>
+        <div class="small">Asunto / URL</div>
         <div>${esc(r.subject || "(sin asunto)")}</div>
       </div>
     </div>
@@ -420,6 +975,7 @@ function renderResult(r) {
       <h2>📎 Adjuntos (${r.attachments.length})</h2>
       ${attHtml}
     </div>
+    ${shareBlock}
     <a class="back" id="back">← Analizar otro correo o URL</a>
   `;
 }
@@ -429,43 +985,163 @@ const form = document.getElementById("form");
 const errBox = document.getElementById("error");
 const viewUpload = document.getElementById("view-upload");
 const viewResult = document.getElementById("view-result");
+const demoCta = document.getElementById("demoCta");
 const btn = document.getElementById("btn");
+const btnDemo = document.getElementById("btnDemo");
 const drop = document.getElementById("drop");
-const urlInput = document.getElementById("urlInput");
-const btnUrl = document.getElementById("btnUrl");
+const rawInput = document.getElementById("rawInput");
+const btnRaw = document.getElementById("btnRaw");
+const urlBatchInput = document.getElementById("urlBatchInput");
+const btnBatchUrl = document.getElementById("btnBatchUrl");
+const fileInput = document.getElementById("file");
+const fileReady = document.getElementById("fileReady");
+const processingNote = document.getElementById("processingNote");
+const btnClearFile = document.getElementById("btnClearFile");
 
-function showResult(html) {
-  viewResult.innerHTML = html;
-  viewUpload.hidden = true;
-  viewResult.hidden = false;
-  document.getElementById("back").addEventListener("click", () => {
-    viewResult.hidden = true; viewUpload.hidden = false;
-    form.reset();
-    btn.disabled = false; btn.textContent = "🔍 Analizar archivo";
-    btnUrl.disabled = false; btnUrl.textContent = "🔗 Analizar URL";
-    urlInput.value = "";
+let pendingFile = null;
+
+function showFileReady(file) {
+  if (!file) {
+    fileReady.textContent = "";
+    fileReady.classList.remove("show");
+    btn.textContent = "🔍 Analizar correo (.eml)";
+    btnClearFile.style.display = "none";
+    pendingFile = null;
+    return;
+  }
+  pendingFile = file;
+  const kb = (file.size / 1024).toFixed(1);
+  fileReady.textContent = `📄 ${file.name} listo para analizar (${kb} KB)`;
+  fileReady.classList.add("show");
+  btn.textContent = "🔍 Analizar archivo seleccionado";
+  btnClearFile.style.display = "inline-block";
+}
+
+fileInput.addEventListener("change", () => {
+  showFileReady(fileInput.files[0] || null);
+});
+
+btnClearFile.addEventListener("click", () => {
+  fileInput.value = "";
+  showFileReady(null);
+  errBox.hidden = true;
+});
+
+function attachResultListeners() {
+  document.querySelectorAll(".filter-btn[data-f]").forEach(b => {
+    b.addEventListener("click", () => {
+      currentFilter = b.dataset.f;
+      viewResult.innerHTML = renderResult(lastResult);
+      attachResultListeners();
+    });
   });
+  document.querySelectorAll("[data-copy]").forEach(b => {
+    b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy); alert("SHA-256 copiado."); }
+      catch(e) { alert("No se pudo copiar."); }
+    });
+  });
+  const backEl = document.getElementById("back");
+  if (backEl) {
+    backEl.addEventListener("click", () => {
+      viewResult.hidden = true; viewUpload.hidden = false;
+      demoCta.hidden = false;
+      form.reset();
+      showFileReady(null);
+      btn.disabled = false; btn.textContent = "🔍 Analizar correo (.eml)";
+      btnRaw.disabled = false; btnRaw.textContent = "🧪 Analizar texto crudo";
+      btnBatchUrl.disabled = false; btnBatchUrl.textContent = "🔗 Analizar URL(s)";
+      rawInput.value = "";
+      urlBatchInput.value = "";
+    });
+  }
+  const jsonBtn = document.getElementById("btnDownloadJson");
+  if (jsonBtn) {
+    jsonBtn.addEventListener("click", () => {
+      const payload = { generatedAt: new Date().toISOString(), result: lastResult };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "resultado-phishlab.json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  }
+  const copyBtn = document.getElementById("btnCopySummary");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const text = summaryText(lastResult);
+      try { await navigator.clipboard.writeText(text); alert("Resumen copiado."); }
+      catch(e) { alert("No se pudo copiar."); }
+    });
+  }
+  const shareBtn = document.getElementById("btnShare");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", async () => {
+      const text = summaryText(lastResult);
+      if (navigator.share) {
+        try { await navigator.share({ title: "PhishLab · resultado", text }); } catch(e) {}
+      } else {
+        try { await navigator.clipboard.writeText(text); alert("Se copió el resumen."); }
+        catch(e) { alert("No se pudo compartir."); }
+      }
+    });
+  }
+  const mailBtn = document.getElementById("btnMail");
+  if (mailBtn) {
+    mailBtn.addEventListener("click", () => {
+      const subject = encodeURIComponent("PhishLab · resultado del análisis");
+      const body = encodeURIComponent(summaryText(lastResult));
+      window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    });
+  }
+}
+
+function showResult(r) {
+  lastResult = r;
+  currentFilter = "all";
+  viewResult.innerHTML = renderResult(r);
+  viewUpload.hidden = true;
+  demoCta.hidden = true;
+  viewResult.hidden = false;
+  saveHistory(r);
+  attachResultListeners();
 }
 
 async function handleFile(file) {
   if (!file) return;
   errBox.hidden = true;
+  processingNote.classList.add("show");
   btn.disabled = true; btn.textContent = "Analizando...";
+  btnClearFile.style.display = "none";
   try {
     const raw = await file.text();
     const r = await analyzeEmil(raw);
-    showResult(renderResult(r));
+    processingNote.classList.remove("show");
+    showResult(r);
   } catch (err) {
+    processingNote.classList.remove("show");
     errBox.textContent = "Error al analizar: " + err.message;
     errBox.hidden = false;
-    btn.disabled = false; btn.textContent = "🔍 Analizar archivo";
+    btn.disabled = false; btn.textContent = "🔍 Analizar correo (.eml)";
   }
 }
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const f = document.getElementById("file").files[0];
+  const f = fileInput.files[0] || pendingFile;
   await handleFile(f);
+});
+
+btnDemo.addEventListener("click", async () => {
+  errBox.hidden = true;
+  try {
+    const r = await analyzeEmil(DEMO_EML);
+    showResult(r);
+  } catch (err) {
+    errBox.textContent = "Error al cargar ejemplo: " + err.message;
+    errBox.hidden = false;
+  }
 });
 
 drop.addEventListener("dragover", (e) => {
@@ -477,7 +1153,11 @@ drop.addEventListener("drop", async (e) => {
   e.preventDefault();
   drop.classList.remove("dragover");
   const f = e.dataTransfer.files?.[0];
-  if (f) await handleFile(f);
+  if (f) {
+    // Manual: solo muestra el archivo listo, no analiza automáticamente
+    showFileReady(f);
+    btn.focus();
+  }
 });
 
 window.addEventListener("dragover", (e) => {
@@ -486,28 +1166,50 @@ window.addEventListener("dragover", (e) => {
 window.addEventListener("drop", async (e) => {
   if (e.dataTransfer?.files?.length) {
     e.preventDefault();
-    if (!viewUpload.hidden) await handleFile(e.dataTransfer.files[0]);
+    if (!viewUpload.hidden) {
+      const f = e.dataTransfer.files[0];
+      showFileReady(f);
+      btn.focus();
+    }
   }
 });
 
-btnUrl.addEventListener("click", () => {
-  const u = urlInput.value.trim();
-  if (!u) return;
+btnRaw.addEventListener("click", async () => {
+  const raw = rawInput.value.trim();
+  if (!raw) return;
   errBox.hidden = true;
-  btnUrl.disabled = true; btnUrl.textContent = "Analizando...";
+  btnRaw.disabled = true; btnRaw.textContent = "Analizando...";
   try {
-    const r = analyzeUrlOnly(u);
-    showResult(renderResult(r));
+    const r = await analyzeEmil(raw);
+    showResult(r);
   } catch (err) {
-    errBox.textContent = "Error al analizar URL: " + err.message;
+    errBox.textContent = "Error al analizar texto: " + err.message;
     errBox.hidden = false;
-    btnUrl.disabled = false; btnUrl.textContent = "🔗 Analizar URL";
+    btnRaw.disabled = false; btnRaw.textContent = "🧪 Analizar texto crudo";
   }
 });
 
-urlInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") { e.preventDefault(); btnUrl.click(); }
+btnBatchUrl.addEventListener("click", () => {
+  const lines = urlBatchInput.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  if (!lines.length) return;
+  errBox.hidden = true;
+  btnBatchUrl.disabled = true; btnBatchUrl.textContent = "Analizando...";
+  try {
+    const r = analyzeUrlBatch(lines);
+    if (r) showResult(r);
+  } catch (err) {
+    errBox.textContent = "Error al analizar URLs: " + err.message;
+    errBox.hidden = false;
+    btnBatchUrl.disabled = false; btnBatchUrl.textContent = "🔗 Analizar URL(s)";
+  }
 });
+
+document.getElementById("btnClearHist").addEventListener("click", () => {
+  localStorage.removeItem("phishlab-history");
+  renderHistory();
+});
+
+renderHistory();
 </script>
 </body>
 </html>
