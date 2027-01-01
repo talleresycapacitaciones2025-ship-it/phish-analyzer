@@ -38,7 +38,7 @@
     margin:0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     background: var(--bg); color: var(--txt); transition: background .2s, color .2s;
   }
-  .wrap { max-width: 1100px; margin: 30px auto; padding: 0 20px 90px; }
+  .wrap { max-width: 1100px; margin: 30px auto; padding: 0 20px 100px; }
   h1, h2 { color: var(--txt); letter-spacing: 1px; font-weight: 600; }
   h2 { font-size: 16px; margin-top: 0; }
   .panel {
@@ -70,13 +70,15 @@
   }
   .theme-toggle:hover { border-color: var(--accent); }
 
+  /* Botón de volver arriba: azul y visible */
   .back-top {
     position:absolute; top:0; left:0;
-    background: var(--panel2); color: var(--txt); border:1px solid var(--border);
-    border-radius: 8px; padding: 8px 12px; cursor:pointer; font-size:13px; font-weight:bold;
+    background: var(--accent); color: #fff; border: 1px solid var(--accent-hover);
+    border-radius: 8px; padding: 8px 12px; cursor:pointer; font-size:12px; font-weight:bold;
     text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+    box-shadow: 0 4px 14px rgba(59,130,246,.35);
   }
-  .back-top:hover { border-color: var(--accent); color: var(--accent); }
+  .back-top:hover { background: var(--accent-hover); }
 
   .demo-cta {
     display:flex; align-items:center; justify-content:space-between; gap:18px;
@@ -330,6 +332,7 @@
     font-size: 12px; color: var(--dim); text-align: center;
   }
 
+  /* Botón flotante inferior: enlace visible y azul */
   .floating-back {
     display: none;
     position: fixed;
@@ -340,13 +343,14 @@
     color: #fff;
     border: 1px solid var(--accent-hover);
     border-radius: 999px;
-    padding: 13px 22px;
-    font-size: 14px;
+    padding: 12px 18px;
+    font-size: 13px;
     font-weight: bold;
     cursor: pointer;
     box-shadow: 0 6px 20px rgba(59,130,246,.45), 0 2px 6px rgba(0,0,0,.35);
     margin: 0;
     font-family: inherit;
+    text-decoration: none;
   }
   .floating-back.show { display: inline-flex; align-items: center; gap: 6px; }
   .floating-back:hover { background: var(--accent-hover); }
@@ -358,7 +362,7 @@
     .logo-text .name { font-size: 16px; }
     .theme-toggle { position:static; }
     .back-top { position:static; align-self:center; }
-    .floating-back { bottom: 14px; left: 14px; padding: 11px 16px; }
+    .floating-back { bottom: 14px; left: 14px; padding: 11px 16px; font-size:12px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -368,7 +372,7 @@
 
   <header class="hero-header">
     <a href="https://talleresycapacitaciones2025-ship-it.github.io/landingpage_DianaMaldonado/"
-       class="back-top" aria-label="Volver a la web de Diana Maldonado">← Volver</a>
+       class="back-top" aria-label="Volver a la web de Diana Maldonado">← Volver a la web de Diana Maldonado</a>
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">☀️ Claro</button>
     <div class="logo">
       <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Diana Maldonado ciberseguridad">
@@ -579,7 +583,11 @@
   </div>
 </div>
 
-<button type="button" class="floating-back" id="floatingBack">← Volver</button>
+<!-- Botón flotante como ENLACE real a la landing -->
+<a class="floating-back" id="floatingBack"
+   href="https://talleresycapacitaciones2025-ship-it.github.io/landingpage_DianaMaldonado/">
+  ← Volver a la web de Diana Maldonado
+</a>
 
 <script>
 /* ============================================================
@@ -1625,7 +1633,7 @@ function renderResult(r) {
     ${r.urls.length ? `<div class="panel"><h2>🔗 URLs (${r.urls.length})</h2>${urlsHtml}</div>` : ""}
     ${r.attachments.length ? `<div class="panel"><h2>📎 Adjuntos (${r.attachments.length})</h2>${attHtml}</div>` : ""}
     ${shareBlock}
-    <button type="button" class="back-btn" id="back">← Volver / Analizar otro</button>
+    <button type="button" class="back-btn" id="back">← Analizar otro</button>
   `;
 }
 
@@ -1676,7 +1684,7 @@ function renderMetaResult(m) {
         </p>
       </div>
 
-      <button type="button" class="back-btn" id="backMeta">← Volver / Otro archivo</button>
+      <button type="button" class="back-btn" id="backMeta">← Analizar otro archivo</button>
     </div>
   `;
 }
@@ -1796,7 +1804,8 @@ function goBackToUpload() {
   errBox.hidden = true;
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
-floatingBack.addEventListener("click", goBackToUpload);
+
+/* OJO: el botón flotante ya NO ejecuta goBackToUpload, es un enlace a la landing */
 
 function attachMetaResultListeners() {
   const backEl = document.getElementById("backMeta");
