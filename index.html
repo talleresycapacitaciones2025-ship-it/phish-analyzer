@@ -66,9 +66,17 @@
     position:absolute; top:0; right:0;
     background: var(--panel2); color: var(--txt); border:1px solid var(--border);
     border-radius: 8px; padding: 8px 12px; cursor:pointer; font-size:13px; font-weight:bold;
-    margin:0;
+    margin:0; font-family: inherit;
   }
   .theme-toggle:hover { border-color: var(--accent); }
+
+  .back-top {
+    position:absolute; top:0; left:0;
+    background: var(--panel2); color: var(--txt); border:1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; cursor:pointer; font-size:13px; font-weight:bold;
+    text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+  }
+  .back-top:hover { border-color: var(--accent); color: var(--accent); }
 
   .demo-cta {
     display:flex; align-items:center; justify-content:space-between; gap:18px;
@@ -89,7 +97,6 @@
   .btn-demo { background: var(--brand-purple); }
   .btn-demo:hover { background:#7c3a9e; }
 
-  /* Etiqueta superior para uniformar secciones */
   .section-tag {
     display: inline-block;
     padding: 3px 10px;
@@ -136,6 +143,7 @@
   button {
     background: var(--accent); color:#fff; border:none; padding:12px 22px;
     border-radius: 8px; cursor:pointer; font-size:14px; font-weight:bold; margin-top:15px;
+    font-family: inherit;
   }
   button:hover { background: var(--accent-hover); }
   button:disabled { background: var(--border); cursor: wait; }
@@ -172,12 +180,13 @@
   .back-btn {
     display: inline-flex; align-items: center; gap: 6px;
     margin-top: 20px;
-    background: var(--panel2); color: var(--txt);
-    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--accent); color: #fff;
+    border: 1px solid var(--accent-hover);
+    border-radius: 8px;
     padding: 10px 16px; font-size: 13px; font-weight: bold; cursor: pointer;
     font-family: inherit;
   }
-  .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .back-btn:hover { background: var(--accent-hover); }
   .back-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .err { background: rgba(239,68,68,.15); border:1px solid var(--crit); color: var(--crit);
          padding: 12px; border-radius: 8px; margin-top: 15px; font-size: 13px; }
@@ -210,7 +219,6 @@
   }
   .hist-item:hover { border-color: var(--accent); }
 
-  /* Colores de títulos por sección */
   .input-panel { border-left: 4px solid var(--accent); }
   .input-panel h2 { display:flex; align-items:center; gap:8px; color: var(--accent); }
   .input-panel .panel-desc {
@@ -221,7 +229,6 @@
   .input-panel.amber  { border-left-color: var(--med); }
   .input-panel.amber h2 { color: var(--med); }
 
-  /* Sección de metadatos llamativa */
   .meta-panel {
     background: linear-gradient(135deg, rgba(34,197,94,.10), rgba(59,130,246,.08));
     border: 1px solid var(--low);
@@ -331,18 +338,18 @@
     z-index: 1000;
     background: var(--accent);
     color: #fff;
-    border: none;
+    border: 1px solid var(--accent-hover);
     border-radius: 999px;
-    padding: 12px 18px;
-    font-size: 13px;
+    padding: 13px 22px;
+    font-size: 14px;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(0,0,0,.35);
+    box-shadow: 0 6px 20px rgba(59,130,246,.45), 0 2px 6px rgba(0,0,0,.35);
     margin: 0;
+    font-family: inherit;
   }
   .floating-back.show { display: inline-flex; align-items: center; gap: 6px; }
   .floating-back:hover { background: var(--accent-hover); }
-  .floating-back:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
   @media (max-width: 780px) { .help-grid { grid-template-columns: 1fr; } }
   @media (max-width: 600px) {
@@ -350,6 +357,7 @@
     .title-block h1 { font-size: 22px; }
     .logo-text .name { font-size: 16px; }
     .theme-toggle { position:static; }
+    .back-top { position:static; align-self:center; }
     .floating-back { bottom: 14px; left: 14px; padding: 11px 16px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -359,6 +367,8 @@
 <div class="wrap">
 
   <header class="hero-header">
+    <a href="https://talleresycapacitaciones2025-ship-it.github.io/landingpage_DianaMaldonado/"
+       class="back-top" aria-label="Volver a la web de Diana Maldonado">← Volver</a>
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">☀️ Claro</button>
     <div class="logo">
       <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Diana Maldonado ciberseguridad">
@@ -400,7 +410,6 @@
 
   <div id="view-upload">
 
-    <!-- CORREO .EML -->
     <div class="upload-box" id="uploadBox">
       <span class="section-tag blue">CORREO · .EML</span>
       <div class="upload-icon">📩</div>
@@ -419,7 +428,6 @@
       <p class="small">100% local. Tu archivo nunca sale del navegador.</p>
     </div>
 
-    <!-- ARCHIVO SOSPECHOSO -->
     <div class="panel input-panel amber">
       <span class="section-tag amber">RIESGO · ARCHIVOS</span>
       <h2>🛡️ Analizar archivo sospechoso (PDF, PNG, ZIP, DOCX, APK…)</h2>
@@ -435,7 +443,6 @@
       <p class="small">100% local. El archivo no se sube a ningún servidor.</p>
     </div>
 
-    <!-- METADATOS -->
     <div class="meta-panel" id="metaPanel">
       <span class="section-tag green">PRIVACIDAD · EXIF · OFFICE · PDF</span>
       <h2>🧬 Ver y borrar metadatos</h2>
@@ -452,7 +459,6 @@
       <p class="small" id="metaNoteTop"></p>
     </div>
 
-    <!-- TEXTO CRUDO -->
     <div class="panel input-panel purple">
       <span class="section-tag purple">TEXTO CRUDO · CABECERAS</span>
       <h2>📝 Pegar cabeceras / contenido crudo (.eml)</h2>
@@ -465,7 +471,6 @@
       </div>
     </div>
 
-    <!-- URLS -->
     <div class="panel input-panel url-section">
       <span class="section-tag blue">URLS · ENLACES</span>
       <h2>🔗 Analizar cualquier URL (independiente del correo)</h2>
@@ -566,14 +571,19 @@
     <div class="help-foot">PhishLab · Diana Maldonado Ciberseguridad · Análisis 100% local en tu navegador</div>
   </div>
 
-  <div class="footer">PhishLab · Diana Maldonado Ciberseguridad · Análisis 100% local en tu navegador</div>
+  <div class="footer">
+    PhishLab · Diana Maldonado Ciberseguridad · Análisis 100% local en tu navegador<br>
+    <a href="https://talleresycapacitaciones2025-ship-it.github.io/landingpage_DianaMaldonado/" target="_blank" rel="noopener" style="display:inline-block; margin-top:10px; color:var(--accent); font-weight:bold;">
+      ← Volver a la web de Diana Maldonado
+    </a>
+  </div>
 </div>
 
 <button type="button" class="floating-back" id="floatingBack">← Volver</button>
 
 <script>
 /* ============================================================
-   Tema y buscador
+   Tema
    ============================================================ */
 const root = document.documentElement;
 const themeToggle = document.getElementById("themeToggle");
@@ -739,7 +749,7 @@ async function extractAttachments(parts) {
 }
 
 /* ============================================================
-   Firmas mágicas, ZIP, imagen
+   Firmas, ZIP, imagen, metadatos
    ============================================================ */
 function detectTypeByMagic(bytes) {
   const b = bytes;
@@ -1226,7 +1236,7 @@ async function cleanMetadata(bytes, det, filename) {
 }
 
 /* ============================================================
-   Análisis de archivo sospechoso (sin bloque de metadatos)
+   Análisis de archivo sospechoso
    ============================================================ */
 async function analyzeAnyFile(file) {
   const name = file.name || "(sin nombre)";
@@ -1358,7 +1368,7 @@ async function analyzeAnyFile(file) {
 }
 
 /* ============================================================
-   Análisis de metadatos (vista independiente)
+   Análisis de metadatos
    ============================================================ */
 async function analyzeMetadataFile(file) {
   const name = file.name || "(sin nombre)";
@@ -1506,7 +1516,7 @@ function renderHistory() {
 }
 
 /* ============================================================
-   Render de resultado de análisis
+   Render de resultado
    ============================================================ */
 let lastResult = null;
 let currentFilter = "all";
@@ -1620,7 +1630,7 @@ function renderResult(r) {
 }
 
 /* ============================================================
-   Render de metadatos (vista independiente)
+   Render de metadatos
    ============================================================ */
 let lastMeta = null;
 
